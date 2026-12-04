@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="theme-color" content="#F0E0BE">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body class="{{body_class}}">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/">
+      <img class="brand-mark" src="/assets/img/ls4-logo.jpg" alt="" width="48" height="48">
+      <span class="brand-name">La Silla Schmidt<br>Southern Survey</span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span><span class="nav-toggle-bars" aria-hidden="true"></span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Primary">
+      {{nav}}
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+{{content}}
+</main>
+
+<footer class="site-footer">
+  <div class="stripes stripes--footer" aria-hidden="true"></div>
+  <div class="wrap footer-inner">
+    <a class="footer-brand" href="/">La Silla Schmidt<br>Southern Survey</a>
+    <nav class="footer-nav" aria-label="Footer">
+      <div>
+        <a class="footer-head" href="/">About</a>
+        <a href="/about/timeline/">Timeline</a>
+        <a href="/about/technical-specifications/">Technical Specifications</a>
+        <a href="/about/partners/">Partners</a>
+        <a href="/about/partners/team/">Team</a>
+        <a href="/about/acknowledgements/">Acknowledgement</a>
+      </div>
+      <div>
+        <a class="footer-head" href="/science/">Science</a>
+        <a href="/science/multi-messenger-astronomy/">Multi-Messenger Astronomy</a>
+        <a href="/science/cosmology/">Cosmology</a>
+        <a href="/science/massive-black-holes/">Massive Black Holes</a>
+        <a href="/science/galactic-variables-and-transients/">Galactic Variables and Transients</a>
+        <a href="/science/physics-of-supernovae-and-extragalactic-transients/">Physics of Supernovae and Extragalactic Transients</a>
+      </div>
+      <div>
+        <a class="footer-head" href="/survey/">Survey</a>
+        <a href="/survey/public-survey/">Public Survey</a>
+        <a href="/survey/partnership-survey/">Partnership Survey</a>
+        <a href="/survey/pipeline-and-alerts/">Pipeline and Alerts</a>
+        <a class="footer-head footer-head--spaced" href="/news/">News</a>
+      </div>
+    </nav>
+  </div>
+  <div class="wrap footer-base">
+    <p>Copyright © {{year}} La Silla Schmidt Southern Survey. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js" defer></script>
+</body>
+</html>

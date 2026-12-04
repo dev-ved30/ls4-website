@@ -1,0 +1,30 @@
+<!--meta {"title": "Technical Specifications", "path": "/about/technical-specifications/", "section": "about", "description": "LS4 uses the 1 m La Silla Schmidt telescope and the upgraded 268 Megapixel QUEST camera."} -->
+<header class="page-head wrap">
+  <nav class="crumbs mono" aria-label="Breadcrumb"><a href="/">About</a></nav>
+  <h1 class="page-title">Technical Specifications</h1>
+  <div class="stripes" aria-hidden="true"></div>
+</header>
+<div class="wrap page-body">
+  <!--#include subnav-about-->
+  <div class="prose">
+    <p class="lead">LS4 will be conducted with the 1 m <a href="https://www.eso.org/public/teles-instr/lasilla/1mschmidt/">La Silla Schmidt telescope</a>.</p>
+    <p>Observations will be obtained with the upgraded, 268 Megapixel QUEST camera. The 32 LBNL deep-depletion well CCDs provide a total field of view of ~20 sq. deg. with 1 arcsec/pixel.</p>
+    <p>The survey will collect 45 s exposures (+15 s for readout/slew) allowing LS4 to observe &gt;10,000 sq. deg. in a typical night.</p>
+    <p>LS4 will use a single fixed filter tray that illuminates each quadrant of the detector with a different filter. The filters will be g, i, i, z. Color information will be obtained by dithering the camera. Light curves for LS4 discovered and monitored sources will be in the g, i, and z bands.</p>
+    <figure class="reveal">
+      <!--#include focal-plane-->
+    </figure>
+    <table class="depth reveal">
+      <thead>
+        <tr><th scope="col"><span class="sr-only">Condition</span></th><th scope="col" data-band style="--c:var(--band-g)">g</th><th scope="col" data-band style="--c:var(--band-i)">i</th><th scope="col" data-band style="--c:var(--band-z)">z</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Depth (5 sigma; dark time)</td><td>~21.5</td><td>~21</td><td>~20.25</td></tr>
+        <tr><td>Depth (5 sigma, bright time)</td><td>~20.9</td><td>~20.75</td><td>~20.25</td></tr>
+      </tbody>
+    </table>
+    <figure class="photo reveal">
+      <img src="/assets/img/focal-plane.jpg" alt="The LS4 camera focal plane with its 32 CCDs" width="1500" height="898" loading="lazy">
+    </figure>
+  </div>
+</div>
