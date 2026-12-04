@@ -1,16 +1,20 @@
 <!--meta {"title": "About", "path": "/", "section": "about", "body_class": "home", "description": "The La Silla Schmidt Southern Survey (LS4) is a new time-domain survey that builds on the rich history of wide-field observations conducted by the La Silla Schmidt telescope."} -->
-<section class="hero">
+<section class="hero hero--night">
+  <canvas class="hero-sky" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-grid">
       <h1 class="hero-title"><span>La Silla</span><span>Schmidt</span><span>Southern Survey</span></h1>
-      <figure class="hero-figure">
-        <img class="hero-photo" src="/assets/img/schmidt-dome.jpg" alt="The La Silla Schmidt telescope dome" width="1800" height="1200">
-        <div class="hero-badge"><img src="/assets/img/ls4-logo.jpg" alt="LS4 logo" width="1024" height="1024"></div>
-      </figure>
+      <div class="hero-logo">
+        <img src="/assets/img/ls4-logo.jpg" alt="LS4 logo" width="1024" height="1024">
+      </div>
     </div>
-    <div class="stripes" aria-hidden="true"></div>
   </div>
+  <svg class="hero-ridge" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path class="ridge-back" d="M0,160 L0,82 L55,81 L111,91 L166,93 L222,99 L277,109 L332,112 L388,110 L443,114 L498,114 L554,108 L609,108 L665,101 L720,99 L775,90 L831,93 L886,76 L942,63 L997,65 L1052,52 L1108,49 L1163,69 L1218,37 L1274,43 L1329,55 L1385,67 L1440,35 L1440,160 Z"/>
+      <path class="ridge-front" d="M0,160 L0,119 L42,124 L85,130 L127,123 L169,136 L212,133 L254,133 L296,141 L339,140 L381,142 L424,146 L466,145 L508,145 L551,146 L593,145 L635,146 L678,144 L720,143 L762,139 L805,134 L847,134 L889,129 L932,130 L974,122 L1016,129 L1059,123 L1101,114 L1144,110 L1186,114 L1228,120 L1271,115 L1313,115 L1355,113 L1398,100 L1440,115 L1440,160 Z"/>
+    </svg>
 </section>
+<div class="wrap hero-stripes"><div class="stripes" aria-hidden="true"></div></div>
 
 <section class="about">
   <div class="wrap about-grid">
@@ -19,8 +23,13 @@
       <p>The wide field of view and red-sensitive detectors will allow LS4 to monitor the night sky searching for stellar explosions, stellar variables, and anything else that changes brightness on timescales of minutes to years.</p>
       <p>The LS4 project is led by the <a class="link" href="/about/partners/">LS4 Founding Members</a>, and the LS4 survey is run by the LS4 Founding Members and Institutional Collaborators.</p>
     </div>
-    <div class="reveal">
-      <!--#include focal-plane-->
+    <div class="about-side">
+      <div class="reveal">
+        <!--#include focal-plane-->
+      </div>
+      <figure class="about-photo reveal">
+        <img src="/assets/img/schmidt-dome.jpg" alt="The La Silla Schmidt telescope dome" width="1800" height="1200" loading="lazy">
+      </figure>
     </div>
   </div>
 </section>

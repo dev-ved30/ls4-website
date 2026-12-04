@@ -98,13 +98,6 @@ a { color: inherit; }
       var(--amber) 16px 19px, transparent 19px 21px,
       var(--amber-light) 21px 22px);
 }
-.stripes--footer { height: 14px;
-  background: linear-gradient(to bottom,
-    var(--amber-light) 0 1px, transparent 1px 3px,
-    var(--amber) 3px 5px, transparent 5px 7px,
-    var(--rust) 7px 10px, transparent 10px 11px,
-    var(--red) 11px 14px);
-}
 
 .mono {
   font-family: var(--font-mono);
@@ -268,7 +261,7 @@ a { color: inherit; }
   padding: 8px;
 }
 .hero-badge { background: #F3DFBA; }
-.hero .stripes { margin-top: clamp(28px, 4vw, 48px); }
+.hero-stripes { margin-top: clamp(4px, 1vw, 12px); }
 
 /* ---------- home: about ---------- */
 
@@ -740,3 +733,220 @@ a { color: inherit; }
 .prose-links .ruled li { font-size: 1.02rem; }
 .info-row > div { max-width: 68ch; }
 .prose .profile-name { margin: 0; }
+
+
+/* ==========================================================================
+   Night-sky hero
+   ========================================================================== */
+
+.hero--night {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 78% 110%, rgba(180, 90, 41, .38), transparent 60%),
+    radial-gradient(80% 60% at 10% 0%, rgba(29, 49, 59, .9), transparent 70%),
+    var(--night);
+  color: var(--night-ink);
+  padding-top: clamp(40px, 6vw, 88px);
+}
+.hero-sky {
+  position: absolute; inset: 0; z-index: -1;
+  width: 100%; height: 100%;
+}
+.hero--night .wrap { position: relative; z-index: 2; }
+.hero--night .hero-title { color: var(--amber); }
+.hero--night .hero-title span:last-child { color: var(--night-ink); }
+.hero--night .hero-figure img.hero-photo { box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7); }
+.hero-ridge {
+  position: relative; z-index: 1;
+  display: block; width: 100%;
+  height: clamp(70px, 10vw, 160px);
+  margin-top: calc(-1 * clamp(36px, 5vw, 80px));
+}
+.ridge-back { fill: #5A2A16; }
+.ridge-front { fill: var(--sand); }
+
+/* ==========================================================================
+   Science illustrations
+   ========================================================================== */
+
+.art-svg { width: 100%; height: auto; overflow: visible; }
+.art .ln { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.art .thick { stroke-width: 2.6; }
+.art .faint { opacity: .3; }
+.art .dashed { stroke-dasharray: 3 5; }
+.art .dust { stroke-width: 5; opacity: .45; }
+.art .c-ink { stroke: var(--ink); }
+.art .c-rust { stroke: var(--rust); }
+.art .c-red { stroke: var(--red); }
+.art .c-amber { stroke: var(--amber); }
+.art .c-night { stroke: var(--night); }
+.art .c-rust-dark { stroke: var(--rust-dark); }
+.art .c-g { stroke: var(--band-g); }
+.art .c-i { stroke: var(--band-i); }
+.art .fill-ink { fill: var(--ink); }
+.art .fill-rust { fill: var(--rust); }
+.art .fill-amber { fill: var(--amber); }
+.art .fill-night { fill: var(--night); }
+.art .fill-g { fill: var(--band-g); }
+.art .fill-i { fill: var(--band-i); }
+
+.art .draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: art-draw 1.8s var(--ease) forwards; animation-delay: var(--d, 0s); }
+.art .dashed.draw { stroke-dasharray: 1; }
+.art .pop { opacity: 0; animation: art-pop .5s var(--ease) forwards; animation-delay: var(--d, 0s); }
+@keyframes art-draw { to { stroke-dashoffset: 0; } }
+@keyframes art-pop { from { opacity: 0; transform: scale(.4); transform-box: fill-box; transform-origin: center; } to { opacity: 1; transform: none; transform-box: fill-box; transform-origin: center; } }
+
+.page-head--art {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 400px);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: end;
+}
+.page-head--art .stripes { grid-column: 1 / -1; }
+.page-head--art .art { padding-bottom: 6px; }
+
+.rows a { grid-template-columns: 4ch minmax(0, 1fr) auto auto; }
+.rows .thumb { width: clamp(110px, 14vw, 170px); display: block; opacity: .9; transition: opacity .3s, transform .4s var(--ease); }
+.rows a:hover .thumb { opacity: 1; transform: translateX(-4px); }
+
+@media (max-width: 860px) {
+  .page-head--art { grid-template-columns: minmax(0, 1fr); }
+  .page-head--art .art { max-width: 340px; order: -1; }
+}
+@media (max-width: 560px) {
+  .rows .thumb { display: none; }
+  .rows a { grid-template-columns: 3ch minmax(0, 1fr) auto; }
+}
+
+/* ==========================================================================
+   Motion on load
+   ========================================================================== */
+
+.stripes { animation: stripes-in 1.2s var(--ease) .15s both; }
+@keyframes stripes-in { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+.page-title,
+.page-head .crumbs,
+.hero-title span { animation: rise .9s var(--ease) both; }
+.page-head .crumbs { animation-delay: 0s; }
+.page-title { animation-delay: .06s; }
+.hero-title span:nth-child(1) { animation-delay: .05s; }
+.hero-title span:nth-child(2) { animation-delay: .14s; }
+.hero-title span:nth-child(3) { animation-delay: .23s; }
+.hero-figure { animation: fade-in 1.2s var(--ease) .25s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(.35em); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+/* focal plane 'reads out' column by column when it scrolls in */
+.js .reveal .fp .ccd { fill-opacity: .1; }
+.js .reveal.is-in .fp .ccd { animation: readout .45s var(--ease) forwards; animation-delay: var(--d, 0ms); }
+@keyframes readout {
+  0% { fill-opacity: .1; }
+  45% { fill-opacity: 1; fill: #FFF2D6; }
+  100% { fill-opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .art .draw { stroke-dashoffset: 0; }
+  .art .pop { opacity: 1; }
+  .js .reveal .fp .ccd { fill-opacity: 1; }
+}
+
+/* ---------- science art: cosmology (expanding space) ---------- */
+.art .fill-red { fill: var(--red); }
+.art .expand { transform-origin: 160px 100px; animation: expand 2.2s var(--ease) both; animation-delay: var(--d, 0s); }
+.art .recede { animation: recede 2.2s var(--ease) both; animation-delay: var(--d, 0s); }
+.art .flare { animation: flare 1s var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes expand { from { transform: scale(.5); opacity: 0; } to { transform: none; opacity: .3; } }
+@keyframes recede { from { transform: translate(var(--fx), var(--fy)); opacity: 0; } 25% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes flare { 0% { transform: scale(0); opacity: 0; } 45% { transform: scale(1.7); opacity: 1; } 100% { transform: none; opacity: 1; } }
+
+/* ---------- science art: supernova (star swells, collapses, explodes) ---------- */
+.art .progenitor { animation: progenitor 1.8s cubic-bezier(.5, 0, .7, 1) both; }
+.art .flash { animation: flash 1s ease-out both; animation-delay: var(--d, 0s); }
+.art .shell { animation: shell 1.6s cubic-bezier(.15, .8, .25, 1) both; animation-delay: var(--d, 0s); }
+.art .debris { animation: debris 1.6s cubic-bezier(.15, .8, .25, 1) both; animation-delay: var(--d, 0s); }
+.art .ejecta { transform-origin: 160px 100px; animation: ejecta 1.5s cubic-bezier(.15, .8, .25, 1) both; animation-delay: var(--d, 0s); }
+@keyframes ejecta { from { transform: scale(.15); opacity: 0; } 20% { opacity: .9; } to { transform: none; opacity: .75; } }
+.art .remnant { animation: art-pop .5s var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes progenitor {
+  0%   { transform: scale(.85); opacity: 1; }
+  20%  { transform: scale(1); }
+  40%  { transform: scale(1.3); }
+  52%  { transform: scale(1.22); }
+  64%  { transform: scale(.3); opacity: 1; }
+  67%, 100% { transform: scale(0); opacity: 0; }
+}
+@keyframes flash {
+  0%   { transform: scale(.2); opacity: 0; }
+  12%  { transform: scale(.5); opacity: .95; }
+  100% { transform: scale(2.1); opacity: 0; }
+}
+@keyframes shell { from { transform: scale(.12); opacity: 0; } 30% { opacity: 1; } to { transform: none; opacity: 1; } }
+@keyframes debris { from { transform: translate(0, 0); opacity: 0; } 15% { opacity: 1; } to { transform: translate(var(--tx), var(--ty)); opacity: 1; } }
+
+/* ---------- science art: binary neutron star merger + GRB ---------- */
+.art .trail { stroke-width: 1.6; }
+.art .ns {
+  offset-rotate: 0deg; offset-distance: 0%;
+  animation: inspiral 1.8s cubic-bezier(.5, 0, .85, .55) both, ns-out .2s linear 1.8s both;
+}
+@keyframes inspiral { to { offset-distance: 100%; } }
+@keyframes ns-out { to { opacity: 0; } }
+.art .ripple { transform-origin: 160px 100px; animation: ripple 1.6s cubic-bezier(.15, .8, .25, 1) both; animation-delay: var(--d, 0s); }
+@keyframes ripple { from { transform: scale(.1); opacity: 0; } 25% { opacity: .9; } to { transform: none; opacity: .55; } }
+.art .jet { transform-origin: 160px 100px; animation: jet .9s cubic-bezier(.2, .9, .3, 1) both; animation-delay: var(--d, 0s); }
+@keyframes jet { from { transform: scaleY(0); opacity: 0; } 20% { opacity: 1; } to { transform: none; opacity: 1; } }
+
+/* ---------- science art: pulsating star ---------- */
+.art .pulse-core { fill: var(--rust); animation: pulse-core 1.8s cubic-bezier(.3, 0, .3, 1) infinite; }
+.art .pulse { animation: pulse 1.8s cubic-bezier(.3, 0, .3, 1) infinite; }
+.art .pulse-glow { opacity: .14; animation: pulse-glow 1.8s cubic-bezier(.3, 0, .3, 1) infinite; }
+@keyframes pulse {
+  0%, 100% { transform: scale(.72); }
+  22%      { transform: scale(1.1); }
+}
+@keyframes pulse-core {
+  0%, 100% { fill: var(--rust-dark); }
+  22%      { fill: var(--amber); }
+}
+@keyframes pulse-glow {
+  0%, 100% { opacity: .05; }
+  22%      { opacity: .3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .art .pulse, .art .pulse-core, .art .pulse-glow { animation: none; }
+  .art .ns { opacity: 0; }
+}
+
+/* ---------- hero logo (rising over the ridge) ---------- */
+.hero--night .hero-grid { align-items: center; }
+.hero-logo {
+  justify-self: center;
+  width: min(100%, 470px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #F3DFBA;
+  box-shadow:
+    0 0 0 10px rgba(243, 223, 186, .07),
+    0 0 0 22px rgba(243, 223, 186, .04),
+    0 0 90px 10px rgba(233, 178, 113, .28);
+  margin-bottom: clamp(-60px, -4vw, -24px);
+  position: relative; z-index: 2;
+  animation: logo-rise 1.4s var(--ease) .2s both;
+}
+.hero-logo img { width: 100%; height: 100%; transform: scale(1.1); }
+@keyframes logo-rise { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+
+/* ---------- about: side column with diagram + photo ---------- */
+.about-side { display: flex; flex-direction: column; gap: clamp(20px, 3vw, 32px); }
+.about-side .fp-panel { position: static; }
+.about-photo { margin: 0; }
+.about-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 40%; }
+
+@media (max-width: 860px) {
+  .hero-logo { width: min(78%, 360px); margin-top: 8px; }
+}
